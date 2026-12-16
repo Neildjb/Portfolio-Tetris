@@ -1,0 +1,517 @@
+/* ---------- Couleurs du site (à modifier ici) ---------- */
+:root {
+  --fond: #090c18;
+  --carte: #12172a;
+  --bordure: #272f4d;
+  --texte: #ffffff;
+  --texte-doux: #b4bdd8;
+  --violet: #7c3aed;
+  --violet-clair: #a78bfa;
+  --bleu: #3b82f6;
+  --cyan: #22d3ee;
+  --erreur: #f87171;
+  --succes: #4ade80;
+}
+
+/* Mode clair : on remplace seulement les couleurs qui changent.
+   La classe "light" est ajoutée à <html> par script.js. */
+.light {
+  --fond: #f5f6fc;
+  --carte: #ffffff;
+  --bordure: #d3d8ea;
+  --texte: #12172a;
+  --texte-doux: #4a5372;
+  --violet-clair: #6d28d9; /* plus foncé, pour rester lisible */
+  --erreur: #b91c1c;
+  --succes: #15803d;
+}
+
+/* ---------- Base ---------- */
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* hauteur du menu fixé en haut */
+}
+
+body {
+  background: var(--fond);
+  color: var(--texte);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.container {
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+section {
+  padding: 72px 0;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 5vw, 3.5rem); /* s'adapte à la largeur de l'écran */
+  line-height: 1.15;
+}
+
+h2 {
+  display: flex;
+  align-items: center;
+  margin-bottom: 32px;
+  font-size: 2rem;
+  line-height: 1.2;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--violet-clair);
+  outline-offset: 3px;
+}
+
+/* ---------- Petites pièces Tetris ----------
+   Une pièce = un carré + 3 ombres qui recopient ce carré.
+   Chaque ombre : décalage horizontal, puis décalage vertical. */
+.piece {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+}
+
+.piece-t {
+  margin: 0 38px 12px 0;
+  color: var(--violet-clair);
+  background: currentColor;
+  box-shadow: 12px 0, 24px 0, 12px 12px;
+}
+
+.piece-l {
+  margin: 0 28px 24px 0;
+  color: var(--bleu);
+  background: currentColor;
+  box-shadow: 0 12px, 0 24px, 12px 24px;
+}
+
+.piece-s {
+  margin: 0 28px 24px 0;
+  color: var(--violet-clair);
+  background: currentColor;
+  box-shadow: 0 12px, 12px 12px, 12px 24px;
+}
+
+.piece-i {
+  margin: 0 50px 0 0;
+  color: var(--texte);
+  background: currentColor;
+  box-shadow: 12px 0, 24px 0, 36px 0;
+}
+
+.piece-o {
+  margin: 0 28px 12px 0;
+  color: var(--bleu);
+  background: currentColor;
+  box-shadow: 12px 0, 0 12px, 12px 12px;
+}
+
+/* ---------- Arrière-plan animé ---------- */
+.background {
+  position: fixed; /* reste en place quand on fait défiler la page */
+  inset: 0;
+  z-index: -1; /* derrière tout le contenu */
+  overflow: hidden;
+  opacity: 0.2; /* discret, pour ne pas gêner la lecture */
+  pointer-events: none;
+}
+
+.background .piece {
+  position: absolute;
+  top: -50px; /* départ caché au-dessus de l'écran */
+  animation: tomber linear infinite; /* la durée est choisie dans script.js */
+}
+
+@keyframes tomber {
+  to { transform: translateY(calc(100vh + 50px)); }
+}
+
+/* ---------- Menu ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--fond);
+  border-bottom: 1px solid var(--bordure);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 64px;
+}
+
+.logo {
+  margin-right: auto; /* pousse le menu à droite */
+  display: flex;
+  align-items: center;
+  color: var(--texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.menu {
+  display: flex;
+  gap: 28px;
+}
+
+.menu a {
+  padding: 6px 0;
+  color: var(--texte-doux);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+.menu a:hover,
+.menu a.active {
+  color: var(--texte);
+  border-bottom-color: var(--violet-clair);
+}
+
+.menu-button {
+  display: none; /* visible seulement sur mobile */
+  padding: 8px 16px;
+  color: white;
+  background: var(--violet);
+  border: 0;
+  border-radius: 6px;
+  font: inherit;
+  cursor: pointer;
+}
+
+.theme-button {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  margin-left: 12px;
+  color: var(--texte);
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 6px;
+  font-size: 1.2rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+/* ---------- Accueil ---------- */
+.hero-text {
+  max-width: 34em;
+  margin: 20px 0 32px;
+  color: var(--texte-doux);
+  font-size: 1.15rem;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.button {
+  display: inline-block;
+  padding: 12px 24px;
+  color: white;
+  background: var(--violet);
+  border: 2px solid var(--violet);
+  border-radius: 6px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+button.button {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover {
+  color: white;
+  background: #6d28d9;
+}
+
+.button-outline {
+  color: var(--texte);
+  background: transparent;
+}
+
+/* ---------- Cartes ---------- */
+.cards {
+  display: grid;
+  gap: 20px;
+}
+
+.two-columns   { grid-template-columns: repeat(2, 1fr); }
+.three-columns { grid-template-columns: repeat(3, 1fr); }
+
+.card {
+  padding: 24px;
+  background: var(--carte);
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+.card h3 {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 1.2rem;
+}
+
+/* Carte avec un titre seul : pas d'espace en trop en dessous */
+.card h3:last-child {
+  margin-bottom: 0;
+}
+
+.card p {
+  color: var(--texte-doux);
+}
+
+.card .tools {
+  margin-top: 16px;
+  color: var(--violet-clair);
+  font-size: 0.95rem;
+}
+
+/* ---------- Icônes ---------- */
+.icon {
+  display: grid;
+  place-items: center; /* centre le texte de l'icône */
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  font-size: 1rem;
+}
+
+/* Les icônes dessinées en SVG : des traits, sans remplissage */
+svg.icon {
+  padding: 8px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+
+.icon-violet { background: var(--violet); color: white; }
+.icon-bleu   { background: var(--bleu); color: white; }
+.icon-cyan   { background: var(--cyan); color: #090c18; }
+
+/* ---------- Filtres des projets ---------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.filters .button {
+  padding: 6px 16px;
+}
+
+/* Le filtre choisi est rempli en violet */
+.filters .button[aria-pressed="true"] {
+  color: white;
+  background: var(--violet);
+}
+
+/* ---------- Carrousel des projets ---------- */
+.carousel {
+  display: grid;
+}
+
+/* Tous les projets sont empilés dans la même case, mais cachés */
+.project {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  opacity: 0;
+}
+
+/* Seul le projet actif est visible */
+.project.active {
+  visibility: visible;
+  opacity: 1;
+  transition: opacity 0.4s;
+}
+
+.project .button {
+  margin-top: 24px;
+}
+
+.carousel-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  margin-top: 24px;
+}
+
+#counter {
+  white-space: nowrap; /* garde "1 / 4" sur une seule ligne */
+}
+
+/* ---------- Contact et bas de page ---------- */
+#contact {
+  min-height: 70vh;
+}
+
+.text-link {
+  color: var(--violet-clair);
+}
+
+form {
+  max-width: 600px;
+  margin-top: 24px;
+}
+
+label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+
+input,
+textarea {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  color: var(--texte);
+  background: var(--fond);
+  border: 1px solid var(--texte-doux);
+  border-radius: 6px;
+  font: inherit;
+}
+
+textarea {
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid var(--violet-clair);
+}
+
+/* script.js ajoute "valid" ou "invalid" au champ */
+.valid   { border-color: var(--succes); }
+.invalid { border-color: var(--erreur); }
+
+.card .error {
+  min-height: 1.6em; /* garde la place du message pour que la page ne bouge pas */
+  margin-bottom: 8px;
+  color: var(--erreur);
+  font-size: 0.95rem;
+}
+
+.card #form-status {
+  margin-top: 16px;
+}
+
+.card p.status-success { color: var(--succes); }
+.card p.status-error   { color: var(--erreur); }
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+footer {
+  padding: 24px 0;
+  color: var(--texte-doux);
+  border-top: 1px solid var(--bordure);
+}
+
+/* ---------- Page CV (cv.html) ---------- */
+.cv-link {
+  margin: 24px 0;
+}
+
+.cv-pdf {
+  width: 100%;
+  height: 85vh;
+  border: 1px solid var(--bordure);
+  border-radius: 10px;
+}
+
+/* ---------- Apparition des sections ----------
+   script.js ajoute "reveal" aux sections, puis "visible" quand on les atteint. */
+.reveal .container {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.reveal.visible .container {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.7s, transform 0.7s;
+}
+
+/* ---------- Tablettes et mobiles ---------- */
+@media (max-width: 800px) {
+  .theme-button {
+    margin-left: 0;
+  }
+
+  section {
+    padding: 48px 0;
+  }
+
+  .two-columns,
+  .three-columns {
+    grid-template-columns: 1fr;
+  }
+
+  .menu-button {
+    display: block;
+  }
+
+  .menu {
+    display: none;
+    position: absolute;
+    top: 64px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px 24px;
+    background: var(--carte);
+    border-bottom: 1px solid var(--bordure);
+  }
+
+  .menu.open {
+    display: flex;
+  }
+}
+
+/* Pas d'animation si l'utilisateur les a désactivées sur son ordinateur */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .background {
+    display: none;
+  }
+
+  .reveal .container {
+    opacity: 1;
+    transform: none;
+  }
+}

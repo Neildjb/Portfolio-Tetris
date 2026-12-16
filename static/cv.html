@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Le CV de Neil Djebali">
+  <title>CV - Neil Djebali</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="style.css">
+  <!-- Garde le mode clair si le visiteur l'a choisi sur la page principale -->
+  <script>
+    if (localStorage.getItem("theme") === "light") document.documentElement.classList.add("light");
+  </script>
+</head>
+<body>
+
+  <header class="header">
+    <div class="container header-content">
+      <a class="logo" href="/"><span class="piece piece-t"></span>Neil Djebali</a>
+      <a class="text-link" href="/">Retour au portfolio</a>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <div class="container">
+        <h1>Mon CV</h1>
+        <p class="cv-link"><a class="button" href="cv.pdf">Ouvrir le PDF</a></p>
+        <iframe class="cv-pdf" src="cv.pdf" title="CV de Neil Djebali"></iframe>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>
