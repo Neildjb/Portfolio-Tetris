@@ -46,7 +46,6 @@ static/style.css    le design
 static/script.js    les interactions
 static/cv.html      la page du CV
 static/cv.pdf       le CV
-DOCUMENTATION.md    la documentation complète
 ```
 
 Les messages du formulaire sont enregistrés dans `réponsemail.txt`. Ce fichier est créé au premier message et n'est pas envoyé sur GitHub.
